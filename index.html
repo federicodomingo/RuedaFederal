@@ -247,6 +247,7 @@ select:focus{outline:2px solid var(--dorado);outline-offset:1px}
 <li><b>Conteo real:</b> <span id="curaduriaTotal">…</span> artistas en <code>ARTISTAS</code>. El número del encabezado, la intro y el chip se calculan con <code>ARTISTAS.length</code>, no está escrito a mano.</li>
 <li><b>Frases únicas (calculado, no escrito a mano):</b> <span id="curaduriaFrasesUnicas">…</span> frases únicas sobre <span id="curaduriaFrasesTotal">…</span> entradas — se calcula en JavaScript con <code>new Set(ARTISTAS.map(a =&gt; a.frase)).size</code>. Si una frase se repitiera, este número sería menor que el total y se vería acá.</li>
 <li><b>Original:</b> 1.000 entradas. <b>Eliminado en primera curaduría:</b> 1 duplicado verificado, <code>Pica Juárez</code> (misma persona que <code>Omar &quot;Pica&quot; Juárez</code>), y 10 entradas direccionales seriadas sin rasgos que las distingan.</li><li><b>Auditoría 30/11/2026 — duplicados y pertenencia al folklore:</b> se revisaron los 989 nombres por nombre normalizado (sin acentos ni puntuación). No había duplicados exactos. Se eliminaron 7 variantes sin evidencia de grupo distinto: <code>Los Olivares</code> (variante de <code>Los Olivareños</code>, mismo barrio Los Olivares), <code>Dúo / Trío / Cuarteto Los Pampas</code> (el grupo real es <code>Los Pampas</code>), <code>Dúo / Trío La Pampa</code> y <code>Dúo Itatí</code> (se conserva <code>Grupo Itatí</code>). Se eliminaron 14 que no son folklore argentino: 13 de tango / canto popular rioplatense (<code>Ignacio Corsini, Azucena Maizani, Amanda Ledesma, Charlo, Alberto Gómez, Ada Falcón, Tita Merello, Libertad Lamarque, Mercedes Simone, Hugo del Carril, Agustín Magaldi, Rosita Quiroga, Enrique Santos Discépolo</code>) y 1 de cumbia (<code>La Delio Valdez</code>). Se conservan fusión con folklore como eje (<code>León Gieco, Arbolito, La Yegros, Chancha Vía Circuito, Sara Hebe</code>), <code>Nelly Omar</code> y <code>Sandra Luna</code> (tango y folklore), y <code>Los Calchakis</code> (folklore andino argentino en Francia). Quedaron 968. Se agregaron 100 nuevos verificados (19 de La Rioja, resto de todo el país), sin duplicados con los 968. En la tanda nueva se corrigió un duplicado oculto: <code>Pica Juárez</code> era la misma persona que <code>Omar &quot;Pica&quot; Juárez</code> ya presente, y se reemplazó por <code>Pablo David Toledo</code> (La Rioja). Total final: <b>1.068</b> artistas.</li>
+<li><b>Ampliación 30/11/2026 — 150 nuevos (total 1.867):</b> se agregaron 150 artistas verificados contra la lista de 1.717 por nombre normalizado (sin acentos ni puntuación), sin duplicados y con frases únicas. Incluye 11 de La Rioja (Julio Palacios, La Mega Band, Juan Carlos Pelau Soria, Oscar Cacho Valles, Simón Baltazar Carrizo, Elpidio Rivero, Kike Álamos, La Banda del Turco, Huankara, Dino Iván Corzo y Mario Luna), 32 de Folklore fusión (no tradicional) (jazz, rock, cuarteto, cumbia, electrónica y folklore digital) y 44 de Folklore Instrumental (guitarra, violín, flauta, piano, bandoneón, charango, bajo, batería, saxo, arpa y orquestas de cámara). Resto: ganadores del Pre Cosquín (31), Fiesta del Poncho (5), Fiesta Nacional del Chamamé (11), Vendimia, Tradición de Areco, Jesús María y Folklorazo de Tandil. Total final: <b>1.867</b> artistas.</li>
 <li><b>Auditoría de nombres seriados / direccionales:</b> en la primera curaduría se eliminaron 10 entradas direccionales seriadas sin rasgos que las distingan (<code>Los Pampas del Norte / Sur / Este / Oeste / Centro</code> y <code>Los del Norte / Sur / Este / Oeste / Centro</code>). En la auditoría del 30/11/2026 se eliminaron además <code>Dúo / Trío / Cuarteto Los Pampas</code>, <code>Dúo / Trío La Pampa</code> y <code>Dúo Itatí</code> por el mismo motivo. Queda <code>Los Pampas</code> como único grupo con ese nombre base. Se conservan <code>Los Norteños / Los Sureños / Los Oesteños</code> y <code>Voces / Cantores de La Pampa</code> porque tienen origen y subestilo distintos entre sí.</li>
 <li><b>Categoría / Disciplina:</b> 978 Música, 19 Letras / Poesía y 2 Danza. Las figuras no musicales (por ejemplo, José Hernández, Hilario Ascasubi, Estanislao del Campo, Ricardo Güiraldes, Leopoldo Lugones, El Chúcaro y Norma Viola) se conservan separadas con el filtro Categoría, no como intérpretes de escucha.</li>
 <li><b>Frases plantilla:</b> 141 entradas tenían una <code>frase</code> idéntica a otra (por ejemplo, “Grupo salteño de folklore norteño.” o “Dúo de hermanos de Buenos Aires, de folklore de peña.”). Se enriquecieron con su propio nombre, origen y subestilo.</li>
@@ -10952,22 +10953,6 @@ const ARTISTAS = [
     "frase": "Grupo riojano de la Chaya. Reencuentro y chaya."
   },
   {
-    "nombre": "Los Chayeros de Cuanta",
-    "origen": "La Rioja, La Rioja",
-    "decada": "2010s",
-    "subestilo": "Folklore / Chaya",
-    "sello": "Independiente",
-    "frase": "Grupo riojano de la Chaya 2026. Chayeros de cuanta y harina."
-  },
-  {
-    "nombre": "Los Chayeros de Ley",
-    "origen": "La Rioja, La Rioja",
-    "decada": "2010s",
-    "subestilo": "Folklore / Chaya",
-    "sello": "Independiente",
-    "frase": "Grupo riojano de folklore. Ciudadanos destacados por su aporte al folclore riojano."
-  },
-  {
     "nombre": "Los Quijanos",
     "origen": "Sanagasta, La Rioja",
     "decada": "2010s",
@@ -11614,14 +11599,6 @@ const ARTISTAS = [
     "subestilo": "Folklore",
     "sello": "Independiente",
     "frase": "Cantor catamarqueño de la Fiesta del Poncho. Valentín Vargas y folklore."
-  },
-  {
-    "nombre": "Los Gredales",
-    "origen": "La Rioja, La Rioja",
-    "decada": "2020s",
-    "subestilo": "Chaya / Folklore",
-    "sello": "Independiente",
-    "frase": "Grupo riojano de la Chaya, canto y caja con repertorio chayero y festivalero."
   },
   {
     "nombre": "Las Vidaleras de Cuanta",
@@ -13328,14 +13305,6 @@ const ARTISTAS = [
     "frase": "Grupo cordobés de la previa de Jesús María."
   },
   {
-    "nombre": "Diableros Jujeños",
-    "origen": "Jujuy, Argentina",
-    "decada": "2010s",
-    "subestilo": "Folklore Tradicional",
-    "sello": "Independiente",
-    "frase": "Diableros jujeños de carnaval y folklore."
-  },
-  {
     "nombre": "Nico Membriani",
     "origen": "Buenos Aires, Argentina",
     "decada": "2000s",
@@ -14014,6 +13983,2406 @@ const ARTISTAS = [
     "subestilo": "Folklore Tradicional",
     "sello": "Independiente",
     "frase": "Grupo riojano de huayra y salamanquera."
+  },
+  {
+    "nombre": "Julio Palacios",
+    "origen": "La Rioja, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Julio Palacios, cantor riojano de La Chaya, voz de la nueva camada chayero."
+  },
+  {
+    "nombre": "Guazuncho",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore fusión (no tradicional)",
+    "sello": "Independiente",
+    "frase": "Guazuncho fusiona folklore con sonidos urbanos de la nueva generación."
+  },
+  {
+    "nombre": "Inti Huancar",
+    "origen": "Salta, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore fusión (no tradicional)",
+    "sello": "Independiente",
+    "frase": "Inti Huancar, baterista salteño de Neo Mestizo, entre jazz y folklore."
+  },
+  {
+    "nombre": "Guillo Espel Cuarteto",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2010s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "Guillo Espel Cuarteto, folklore instrumental con vibráfono, cello, guitarra y bandoneón."
+  },
+  {
+    "nombre": "Pablo Márquez",
+    "origen": "Salta, Argentina",
+    "decada": "2010s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "Pablo Márquez, guitarrista salteño que reversiona a Cuchi Leguizamón."
+  },
+  {
+    "nombre": "Maximiliano Maglianese",
+    "origen": "Santa Fe, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "Maximiliano Maglianese, percusionista de La Taba, folklore santafesino."
+  },
+  {
+    "nombre": "Juan Perino",
+    "origen": "Santa Fe, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "Juan Perino, guitarrista de La Taba, folklore santafesino."
+  },
+  {
+    "nombre": "Gonzalo Carmelé",
+    "origen": "Santa Fe, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "Gonzalo Carmelé, bajista de La Taba, folklore santafesino."
+  },
+  {
+    "nombre": "Fernando Silva",
+    "origen": "Entre Ríos, Argentina",
+    "decada": "2010s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "Fernando Silva, bajista del trío de Carlos Aguirre, folklore litoraleño."
+  },
+  {
+    "nombre": "Juancho Perone",
+    "origen": "Entre Ríos, Argentina",
+    "decada": "2010s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "Juancho Perone, percusionista del trío de Carlos Aguirre."
+  },
+  {
+    "nombre": "Evelin Ciares",
+    "origen": "Jujuy, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "Evelin Ciares, charanguista de Abra Pampa, Jujuy."
+  },
+  {
+    "nombre": "Mariana Soledad Mallada",
+    "origen": "Santa Cruz, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Mariana Soledad Mallada, solista vocal santacruceña ganadora del Pre Cosquín."
+  },
+  {
+    "nombre": "Ana Laura Quinteros",
+    "origen": "Santa Cruz, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Ana Laura Quinteros, solista vocal santacruceña ganadora del Pre Cosquín."
+  },
+  {
+    "nombre": "Manuel Medina",
+    "origen": "Santa Cruz, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Manuel Medina, cantor santacruceño de dúo vocal del Pre Cosquín."
+  },
+  {
+    "nombre": "Guanaco Negro",
+    "origen": "Santa Cruz, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "Guanaco Negro, conjunto instrumental santacruceño ganador del Pre Cosquín."
+  },
+  {
+    "nombre": "Juan Curayan Tello",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "Juan Curayan Tello, solista instrumental de Bahía Blanca ganador del Pre Cosquín."
+  },
+  {
+    "nombre": "Aillin Gonzalez Antequeda",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Aillin Gonzalez Antequeda, solista vocal de Lomas de Zamora ganadora del Pre Cosquín."
+  },
+  {
+    "nombre": "Mario Tassa",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Mario Tassa, solista vocal de Lomas de Zamora ganador del Pre Cosquín."
+  },
+  {
+    "nombre": "Ecos Folklore",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Ecos Folklore, dúo vocal de Lomas de Zamora ganador del Pre Cosquín."
+  },
+  {
+    "nombre": "Vittorio Tramannoni",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "Vittorio Tramannoni, solista instrumental de Lomas de Zamora ganador del Pre Cosquín."
+  },
+  {
+    "nombre": "Dúo Charles Casaza",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "Dúo Charles Casaza, conjunto instrumental de Lomas de Zamora ganador del Pre Cosquín."
+  },
+  {
+    "nombre": "Franco Pezzelatto",
+    "origen": "Entre Ríos, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "Franco Pezzelatto, solista instrumental de Ubajay ganador del Pre Cosquín."
+  },
+  {
+    "nombre": "Rocío Ledesma",
+    "origen": "Formosa, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Rocío Ledesma, voz formoseña de dúo vocal ganador del Pre Cosquín."
+  },
+  {
+    "nombre": "Germán Arriaza",
+    "origen": "Formosa, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Germán Arriaza, cantor formoseño de dúo vocal y solista instrumental del Pre Cosquín."
+  },
+  {
+    "nombre": "Camila Pino",
+    "origen": "Córdoba, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Camila Pino, solista vocal de Las Higueras ganadora del Pre Cosquín."
+  },
+  {
+    "nombre": "Voces de Tribu",
+    "origen": "Chubut, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Voces de Tribu, conjunto vocal de Comodoro Rivadavia ganador del Pre Cosquín."
+  },
+  {
+    "nombre": "Jorge Alberto Taborda",
+    "origen": "Santa Fe, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "Jorge Alberto Taborda, solista instrumental de Esperanza ganador del Pre Cosquín."
+  },
+  {
+    "nombre": "José Daniel Núñez",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "José Daniel Núñez, solista vocal de Santa Teresita ganador del Pre Cosquín."
+  },
+  {
+    "nombre": "Romanceros Dúo",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Romanceros Dúo, dúo vocal de Santa Teresita ganador del Pre Cosquín."
+  },
+  {
+    "nombre": "Diego Bertecche",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "Diego Bertecche, pianista de Santa Teresita ganador del Pre Cosquín como solista instrumental."
+  },
+  {
+    "nombre": "Dúo Barrientos-Díaz",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "Dúo Barrientos-Díaz, conjunto instrumental de Santa Teresita ganador del Pre Cosquín."
+  },
+  {
+    "nombre": "Facundo Juntos",
+    "origen": "Neuquén, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Facundo Juntos, solista vocal neuquino ganador del Pre Cosquín en Choele Choel."
+  },
+  {
+    "nombre": "Romina Pino",
+    "origen": "Río Negro, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Romina Pino, solista vocal rionegrina ganadora del Pre Cosquín en Choele Choel."
+  },
+  {
+    "nombre": "Luna Morena",
+    "origen": "Río Negro, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Luna Morena, dúo vocal rionegrino ganador del Pre Cosquín en Choele Choel."
+  },
+  {
+    "nombre": "Trío Río Negro",
+    "origen": "Río Negro, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Trío Río Negro, conjunto vocal de General Roca ganador del Pre Cosquín."
+  },
+  {
+    "nombre": "Pablo Navarrete",
+    "origen": "Río Negro, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "Pablo Navarrete, solista instrumental de Darwin ganador del Pre Cosquín."
+  },
+  {
+    "nombre": "Pueblo",
+    "origen": "Río Negro, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "Pueblo, conjunto instrumental de Villa Regina ganador del Pre Cosquín."
+  },
+  {
+    "nombre": "Paulo Betancourt",
+    "origen": "Río Negro, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Paulo Betancourt, solista vocal de Bariloche ganador del Pre Cosquín."
+  },
+  {
+    "nombre": "Sofía Quesada Yáñez",
+    "origen": "Río Negro, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Sofía Quesada Yáñez, solista vocal de Bariloche ganadora del Pre Cosquín."
+  },
+  {
+    "nombre": "Encanto Sureño",
+    "origen": "Río Negro, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Encanto Sureño, conjunto vocal de Bariloche ganador del Pre Cosquín."
+  },
+  {
+    "nombre": "Damián Villegas",
+    "origen": "Río Negro, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "Damián Villegas, solista instrumental de Bariloche ganador del Pre Cosquín."
+  },
+  {
+    "nombre": "Orquesta Característica Nuevos Aires",
+    "origen": "Río Negro, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "Orquesta Característica Nuevos Aires, conjunto instrumental de Bariloche ganador del Pre Cosquín."
+  },
+  {
+    "nombre": "Inclusión Folclórica Luis F. Bazán",
+    "origen": "Catamarca, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Inclusión Folclórica Luis F. Bazán, proyecto inclusivo de folklore de la Fiesta del Poncho."
+  },
+  {
+    "nombre": "Chacarerosfolk",
+    "origen": "Catamarca, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Chacarerosfolk, grupo catamarqueño de chacarera de la Fiesta del Poncho."
+  },
+  {
+    "nombre": "Dúo Nati Torres - Agustín Colom",
+    "origen": "Catamarca, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Dúo Nati Torres - Agustín Colom, dúo catamarqueño de la Fiesta del Poncho."
+  },
+  {
+    "nombre": "Dúo Esencia",
+    "origen": "Catamarca, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Dúo Esencia, dúo catamarqueño de la Fiesta del Poncho."
+  },
+  {
+    "nombre": "Yaz Vega",
+    "origen": "Catamarca, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Yaz Vega, cantora catamarqueña de la Fiesta del Poncho."
+  },
+  {
+    "nombre": "Lorena Larrea Catt",
+    "origen": "Corrientes, Argentina",
+    "decada": "2020s",
+    "subestilo": "Chamamé",
+    "sello": "Independiente",
+    "frase": "Lorena Larrea Catt, cantora correntina de la Fiesta Nacional del Chamamé."
+  },
+  {
+    "nombre": "Bianca Almirón",
+    "origen": "Corrientes, Argentina",
+    "decada": "2020s",
+    "subestilo": "Chamamé",
+    "sello": "Independiente",
+    "frase": "Bianca Almirón, cantora correntina de la Fiesta Nacional del Chamamé."
+  },
+  {
+    "nombre": "Carolina Maidana",
+    "origen": "Corrientes, Argentina",
+    "decada": "2020s",
+    "subestilo": "Chamamé",
+    "sello": "Independiente",
+    "frase": "Carolina Maidana, cantora correntina de la Fiesta Nacional del Chamamé."
+  },
+  {
+    "nombre": "Irundy",
+    "origen": "Corrientes, Argentina",
+    "decada": "2020s",
+    "subestilo": "Chamamé",
+    "sello": "Independiente",
+    "frase": "Irundy, conjunto correntino de la Fiesta Nacional del Chamamé."
+  },
+  {
+    "nombre": "Vicky Sánchez y su Conjunto",
+    "origen": "Corrientes, Argentina",
+    "decada": "2020s",
+    "subestilo": "Chamamé",
+    "sello": "Independiente",
+    "frase": "Vicky Sánchez y su Conjunto, conjunto correntino de chamamé."
+  },
+  {
+    "nombre": "Yiyo Chuquel",
+    "origen": "Corrientes, Argentina",
+    "decada": "2020s",
+    "subestilo": "Chamamé",
+    "sello": "Independiente",
+    "frase": "Yiyo Chuquel, cantor correntino de chamamé."
+  },
+  {
+    "nombre": "Los Amantes Soñadores",
+    "origen": "Corrientes, Argentina",
+    "decada": "2020s",
+    "subestilo": "Chamamé",
+    "sello": "Independiente",
+    "frase": "Los Amantes Soñadores, conjunto correntino de chamamé."
+  },
+  {
+    "nombre": "Ariel Sánchez y su Conjunto",
+    "origen": "Corrientes, Argentina",
+    "decada": "2020s",
+    "subestilo": "Chamamé",
+    "sello": "Independiente",
+    "frase": "Ariel Sánchez y su Conjunto, conjunto correntino de chamamé."
+  },
+  {
+    "nombre": "San Isidro",
+    "origen": "Corrientes, Argentina",
+    "decada": "2020s",
+    "subestilo": "Chamamé",
+    "sello": "Independiente",
+    "frase": "San Isidro, conjunto correntino de chamamé."
+  },
+  {
+    "nombre": "Aníbal Piriz y sus Puesteros",
+    "origen": "Corrientes, Argentina",
+    "decada": "2020s",
+    "subestilo": "Chamamé",
+    "sello": "Independiente",
+    "frase": "Aníbal Piriz y sus Puesteros, conjunto correntino de chamamé."
+  },
+  {
+    "nombre": "Los Nuevos Amigos del Chamamé",
+    "origen": "Corrientes, Argentina",
+    "decada": "2020s",
+    "subestilo": "Chamamé",
+    "sello": "Independiente",
+    "frase": "Los Nuevos Amigos del Chamamé, conjunto correntino de chamamé."
+  },
+  {
+    "nombre": "Nachito Oliva",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "Nachito Oliva, cantante, guitarrista, violinista y bandoneonista porteño de folklore."
+  },
+  {
+    "nombre": "Feliciano Brunelli",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "1940s",
+    "subestilo": "Chamamé",
+    "sello": "Sin registro / Histórico",
+    "frase": "Feliciano Brunelli, acordeonista, pianista y director de orquesta del litoral."
+  },
+  {
+    "nombre": "Daniel Ferreyra",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "Daniel Ferreyra, guitarrista de folklore con show instrumental de folklore, jazz y tango."
+  },
+  {
+    "nombre": "La Mega Band",
+    "origen": "La Rioja, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "La Mega Band, banda riojana de la Peña Oficial de La Chaya."
+  },
+  {
+    "nombre": "Peces Dorados",
+    "origen": "Santa Fe, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore fusión (no tradicional)",
+    "sello": "Independiente",
+    "frase": "Peces Dorados, banda santafesina de folklore fusión compañera de Los Tabaleros."
+  },
+  {
+    "nombre": "Agustín Gabriel",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore fusión (no tradicional)",
+    "sello": "Independiente",
+    "frase": "Agustín Gabriel, músico del conurbano creador del concepto NeoFolk."
+  },
+  {
+    "nombre": "Lettieri",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore fusión (no tradicional)",
+    "sello": "Independiente",
+    "frase": "Lettieri, banda de indie folk, pop y rock con raíz folklórica."
+  },
+  {
+    "nombre": "Orquesta de Tango y Folklore Manuel de Falla",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "Orquesta de Tango y Folklore Manuel de Falla, orquesta del Conservatorio Manuel de Falla."
+  },
+  {
+    "nombre": "Orquesta de Nuevos Compositores",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "Orquesta de Nuevos Compositores, orquesta de folklore de cámara de nuevos compositores."
+  },
+  {
+    "nombre": "Lucrecia Carril",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "Lucrecia Carril, guitarrista de la Orquesta de Nuevos Compositores."
+  },
+  {
+    "nombre": "Carlos Molinero",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "Carlos Molinero, guitarrista de la Orquesta de Nuevos Compositores."
+  },
+  {
+    "nombre": "Suky Florin",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "Suky Florin, acordeonista de la Orquesta de Nuevos Compositores."
+  },
+  {
+    "nombre": "Alejandro Comes",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "Alejandro Comes, violinista de la Orquesta de Nuevos Compositores."
+  },
+  {
+    "nombre": "Jeremías Fernández",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "Jeremías Fernández, flautista de la Orquesta de Nuevos Compositores."
+  },
+  {
+    "nombre": "Cristian Álvarez",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "Cristian Álvarez, flautista de la Orquesta de Nuevos Compositores."
+  },
+  {
+    "nombre": "Sergio Desanze",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "Sergio Desanze, pianista de la Orquesta de Nuevos Compositores."
+  },
+  {
+    "nombre": "Exequiel Mantega",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "Exequiel Mantega, pianista y acordeonista de la Orquesta de Nuevos Compositores."
+  },
+  {
+    "nombre": "Damián Torres",
+    "origen": "Córdoba, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "Damián Torres, director cordobés de orquesta típica ampliada, tango y folklore."
+  },
+  {
+    "nombre": "Lautaro Rojas",
+    "origen": "Córdoba, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Lautaro Rojas, cantor cordobés del Festival de Jesús María."
+  },
+  {
+    "nombre": "Santy2",
+    "origen": "Córdoba, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Santy2, cantor cordobés del Festival de Jesús María."
+  },
+  {
+    "nombre": "Magui Olave",
+    "origen": "Córdoba, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Magui Olave, cantora cordobesa del Festival de Jesús María."
+  },
+  {
+    "nombre": "Juan Carlos Pelau Soria",
+    "origen": "La Rioja, Argentina",
+    "decada": "1960s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Juan Carlos Pelau Soria, poeta y cantor riojano autor de Chaya enamorada."
+  },
+  {
+    "nombre": "Oscar Cacho Valles",
+    "origen": "La Rioja, Argentina",
+    "decada": "1970s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Oscar Cacho Valles, autor riojano de La de Alpasinche, zamba de Alpasinche."
+  },
+  {
+    "nombre": "Simón Baltazar Carrizo",
+    "origen": "La Rioja, Argentina",
+    "decada": "1970s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Simón Baltazar Carrizo, cantor riojano de Alpasinche, bagualas y chaya."
+  },
+  {
+    "nombre": "Elpidio Rivero",
+    "origen": "La Rioja, Argentina",
+    "decada": "1970s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Elpidio Rivero, cantor de Chepes, La Rioja, zamba del sur riojano."
+  },
+  {
+    "nombre": "Nicolás Pasetti",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "Nicolás Pasetti, músico invitado de Manu Sija, fusión de folklore y jazz."
+  },
+  {
+    "nombre": "Waldo de los Ríos",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "1960s",
+    "subestilo": "Folklore fusión (no tradicional)",
+    "sello": "Independiente",
+    "frase": "Waldo de los Ríos, pionero de la música de proyección folklórica y fusión."
+  },
+  {
+    "nombre": "Pellizca Parral",
+    "origen": "Mendoza, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore fusión (no tradicional)",
+    "sello": "Independiente",
+    "frase": "Pellizca Parral, dúo mendocino que fusiona folklore argentino con jazz."
+  },
+  {
+    "nombre": "Eduardo Decarre",
+    "origen": "Mendoza, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore fusión (no tradicional)",
+    "sello": "Independiente",
+    "frase": "Eduardo Decarre, bajista y guitarrista de Pellizca Parral, folklore y jazz."
+  },
+  {
+    "nombre": "Adolfo González",
+    "origen": "Mendoza, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore fusión (no tradicional)",
+    "sello": "Independiente",
+    "frase": "Adolfo González, pianista de Pellizca Parral, folklore y jazz."
+  },
+  {
+    "nombre": "Mauricio Palavecino",
+    "origen": "Santa Fe, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore fusión (no tradicional)",
+    "sello": "Independiente",
+    "frase": "Mauricio Palavecino, baterista de El Trío de la Folcloreishon, folklore y jazz."
+  },
+  {
+    "nombre": "Pablo Juárez",
+    "origen": "Santa Fe, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore fusión (no tradicional)",
+    "sello": "Independiente",
+    "frase": "Pablo Juárez, pianista de El Trío de la Folcloreishon, folklore y jazz."
+  },
+  {
+    "nombre": "Mariano Sayago",
+    "origen": "Santa Fe, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore fusión (no tradicional)",
+    "sello": "Independiente",
+    "frase": "Mariano Sayago, contrabajista de El Trío de la Folcloreishon, folklore y jazz."
+  },
+  {
+    "nombre": "Marili Machado",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Marili Machado, cantante de tango y folklore elogiada por Mercedes Sosa."
+  },
+  {
+    "nombre": "Guillermo Mariconda",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "Guillermo Mariconda, cellista de Rubén Ferrero, folklore y jazz."
+  },
+  {
+    "nombre": "Héctor Hovsepian",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "Héctor Hovsepian, guitarrista de Rubén Ferrero, folklore y jazz."
+  },
+  {
+    "nombre": "Roberto Viera",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "Roberto Viera, percusionista de Rubén Ferrero, folklore y jazz."
+  },
+  {
+    "nombre": "Rumbo Tumba",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2010s",
+    "subestilo": "Folklore fusión (no tradicional)",
+    "sello": "Independiente",
+    "frase": "Rumbo Tumba, proyecto de Campana de folklore digital del Ensamble Folklórico Digital."
+  },
+  {
+    "nombre": "Cehache Respira",
+    "origen": "Neuquén, Argentina",
+    "decada": "2010s",
+    "subestilo": "Folklore fusión (no tradicional)",
+    "sello": "Independiente",
+    "frase": "Cehache Respira, proyecto de Neuquén y Córdoba de folklore digital."
+  },
+  {
+    "nombre": "Bienvenidos a la Computadora",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2010s",
+    "subestilo": "Folklore fusión (no tradicional)",
+    "sello": "Independiente",
+    "frase": "Bienvenidos a la Computadora, proyecto porteño de folklore digital."
+  },
+  {
+    "nombre": "Lauphan",
+    "origen": "Entre Ríos, Argentina",
+    "decada": "2010s",
+    "subestilo": "Folklore fusión (no tradicional)",
+    "sello": "Independiente",
+    "frase": "Lauphan, productor entrerriano radicado en Rosario, folklore digital."
+  },
+  {
+    "nombre": "Luis Gurevich",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "1990s",
+    "subestilo": "Folklore fusión (no tradicional)",
+    "sello": "Independiente",
+    "frase": "Luis Gurevich, compositor y productor de folklore remixado con León Gieco."
+  },
+  {
+    "nombre": "Faauna",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2010s",
+    "subestilo": "Folklore fusión (no tradicional)",
+    "sello": "Independiente",
+    "frase": "Faauna, proyecto de cumbia villera y drum & bass, folklore electrónico."
+  },
+  {
+    "nombre": "Kike Álamos",
+    "origen": "La Rioja, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Kike Álamos, cantor riojano de La Rioja Chaya 2024."
+  },
+  {
+    "nombre": "Víctor Hugo Cortez",
+    "origen": "Mendoza, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore cuyano",
+    "sello": "Independiente",
+    "frase": "Víctor Hugo Cortez, cantor mendocino del Acto Central de Vendimia."
+  },
+  {
+    "nombre": "Batos",
+    "origen": "Mendoza, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore cuyano",
+    "sello": "Independiente",
+    "frase": "Batos, grupo mendocino de la Fiesta de la Vendimia."
+  },
+  {
+    "nombre": "Cefiros Folk",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore fusión (no tradicional)",
+    "sello": "Independiente",
+    "frase": "Cefiros Folk, banda de Neo Folklore entre lo tradicional y lo actual."
+  },
+  {
+    "nombre": "Virginia Correa Dupuy",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "Virginia Correa Dupuy, mezzosoprano de cámara de obras de autores argentinos."
+  },
+  {
+    "nombre": "Amalia Pérez",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "Amalia Pérez, flautista de cámara de obras de autores argentinos."
+  },
+  {
+    "nombre": "Sebastián Masci",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "Sebastián Masci, violinista de cámara de obras de autores argentinos."
+  },
+  {
+    "nombre": "Lucrecia Jancsa",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "Lucrecia Jancsa, arpista de cámara de obras de autores argentinos."
+  },
+  {
+    "nombre": "Marina Calzado Linage",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "Marina Calzado Linage, percusionista de cámara de obras de autores argentinos."
+  },
+  {
+    "nombre": "Adolo Colombo Mosetti",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Adolo Colombo Mosetti, cantor bonaerense de la Fiesta de la Tradición en Areco."
+  },
+  {
+    "nombre": "Los Fogoneros",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Los Fogoneros, grupo bonaerense de la Fiesta de la Tradición en Areco."
+  },
+  {
+    "nombre": "Antonio Tapia",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Antonio Tapia, cantor bonaerense de la Fiesta de la Tradición en Areco."
+  },
+  {
+    "nombre": "Los Cairo",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Los Cairo, grupo bonaerense de la Fiesta de la Tradición en Areco."
+  },
+  {
+    "nombre": "Los de La Plaza",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Los de La Plaza, grupo bonaerense de la Fiesta de la Tradición en Areco."
+  },
+  {
+    "nombre": "Oscar Mosco Pereyra",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Oscar Mosco Pereyra, cantor bonaerense de la Fiesta de la Tradición en Areco."
+  },
+  {
+    "nombre": "Marcelo Zaldívar",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Marcelo Zaldívar, cantor bonaerense de la Fiesta de la Tradición en Areco."
+  },
+  {
+    "nombre": "Nativos de Areco",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Nativos de Areco, grupo bonaerense de la Fiesta de la Tradición en Areco."
+  },
+  {
+    "nombre": "Caroneros",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Caroneros, grupo bonaerense de la Fiesta de la Tradición en Areco."
+  },
+  {
+    "nombre": "Pampas de Areco",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Pampas de Areco, grupo bonaerense de la Fiesta de la Tradición en Areco."
+  },
+  {
+    "nombre": "David Tapia",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "David Tapia, cantor bonaerense de la Fiesta de la Tradición en Areco."
+  },
+  {
+    "nombre": "Alan Tapia",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Alan Tapia, cantor bonaerense de la Fiesta de la Tradición en Areco."
+  },
+  {
+    "nombre": "Dúo Areco",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Dúo Areco, dúo bonaerense de la Fiesta de la Tradición en Areco."
+  },
+  {
+    "nombre": "La Banda del Turco",
+    "origen": "La Rioja, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "La Banda del Turco, banda riojana de La Chaya 2023."
+  },
+  {
+    "nombre": "Huankara",
+    "origen": "La Rioja, Argentina",
+    "decada": "2010s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Huankara, conjunto riojano ganador del Pre Cosquín como grupo vocal."
+  },
+  {
+    "nombre": "Dino Iván Corzo",
+    "origen": "La Rioja, Argentina",
+    "decada": "2010s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Dino Iván Corzo, cantor riojano de La Chaya Dúo, chayas y chacareras."
+  },
+  {
+    "nombre": "Mario Luna",
+    "origen": "La Rioja, Argentina",
+    "decada": "2010s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Mario Luna, cantor riojano de La Chaya Dúo, chayas y chacareras."
+  },
+  {
+    "nombre": "Roberto Moreno",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "1990s",
+    "subestilo": "Folklore fusión (no tradicional)",
+    "sello": "Independiente",
+    "frase": "Roberto Moreno, bajista y contrabajista de folklore, jazz y fusión latinoamericana."
+  },
+  {
+    "nombre": "Facu Seppey Trío",
+    "origen": "Córdoba, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore fusión (no tradicional)",
+    "sello": "Independiente",
+    "frase": "Facu Seppey Trío, trío cordobés que integra ritmos de raíz folklórica con jazz moderno."
+  },
+  {
+    "nombre": "Facundo Seppey",
+    "origen": "Córdoba, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore fusión (no tradicional)",
+    "sello": "Independiente",
+    "frase": "Facundo Seppey, guitarrista de Facu Seppey Trío, folklore y jazz."
+  },
+  {
+    "nombre": "Gastón Hernández",
+    "origen": "Córdoba, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore fusión (no tradicional)",
+    "sello": "Independiente",
+    "frase": "Gastón Hernández, bajista de Facu Seppey Trío, folklore y jazz."
+  },
+  {
+    "nombre": "Jorge Tacca",
+    "origen": "Córdoba, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore fusión (no tradicional)",
+    "sello": "Independiente",
+    "frase": "Jorge Tacca, baterista de Facu Seppey Trío, folklore y jazz."
+  },
+  {
+    "nombre": "Andrés Toch",
+    "origen": "Córdoba, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore fusión (no tradicional)",
+    "sello": "Independiente",
+    "frase": "Andrés Toch, saxofonista de Facu Seppey Trío, folklore y jazz."
+  },
+  {
+    "nombre": "José Luis Lopretti Trío",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore fusión (no tradicional)",
+    "sello": "Independiente",
+    "frase": "José Luis Lopretti Trío, trío de milonga jazzera, tango, chacarera y zamba con jazz."
+  },
+  {
+    "nombre": "José Luis Lopretti",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore fusión (no tradicional)",
+    "sello": "Independiente",
+    "frase": "José Luis Lopretti, pianista de José Luis Lopretti Trío, milonga jazzera."
+  },
+  {
+    "nombre": "Guillermo Morente",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore fusión (no tradicional)",
+    "sello": "Independiente",
+    "frase": "Guillermo Morente, contrabajista de José Luis Lopretti Trío, milonga jazzera."
+  },
+  {
+    "nombre": "Jaime Párrizas",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore fusión (no tradicional)",
+    "sello": "Independiente",
+    "frase": "Jaime Párrizas, baterista de José Luis Lopretti Trío, milonga jazzera."
+  },
+  {
+    "nombre": "Nico Glassman",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "Nico Glassman, saxofonista porteño de jazz y folklore."
+  },
+  {
+    "nombre": "Martín Villalba Petit",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "Martín Villalba Petit, saxofonista porteño de música instrumental."
+  },
+  {
+    "nombre": "El Barullo Folk&Roll",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore fusión (no tradicional)",
+    "sello": "Independiente",
+    "frase": "El Barullo Folk&Roll, banda que fusiona folklore argentino y rock nacional."
+  },
+  {
+    "nombre": "Mayma",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore fusión (no tradicional)",
+    "sello": "Independiente",
+    "frase": "Mayma, dúo que fusiona folklore argentino con impronta fresca y actual."
+  },
+  {
+    "nombre": "Fede Gómez",
+    "origen": "Córdoba, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore fusión (no tradicional)",
+    "sello": "Independiente",
+    "frase": "Fede Gómez, cantante cordobés que fusiona folklore y cuarteto."
+  },
+  {
+    "nombre": "Integración Andina",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Integración Andina, grupo de música andina del Folklorazo de Tandil."
+  },
+  {
+    "nombre": "Rumbos Sureños",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Rumbos Sureños, grupo de folklore del Folklorazo de Tandil."
+  },
+  {
+    "nombre": "Kisuwen",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Kisuwen, grupo de folklore del Folklorazo de Tandil."
+  },
+  {
+    "nombre": "Los Copes",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Los Copes, grupo de folk de Tandil."
+  },
+  {
+    "nombre": "La Portada",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "La Portada, grupo de folklore de Tandil."
+  },
+  {
+    "nombre": "La Mandinga",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "La Mandinga, grupo de folklore de Tandil."
+  },
+  {
+    "nombre": "Alejandra Quinteros",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Alejandra Quinteros, cantora de folklore de Tandil."
+  },
+  {
+    "nombre": "Entre Amigos",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Entre Amigos, grupo de folklore de Tandil."
+  },
+  {
+    "nombre": "Silva Casavalle",
+    "origen": "Córdoba, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Silva Casavalle, cantor de la Cacharpaya de Cosquín."
+  },
+  {
+    "nombre": "Agustín Toro",
+    "origen": "Córdoba, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Agustín Toro, cantor de la Cacharpaya de Cosquín."
+  },
+  {
+    "nombre": "Joel Tortul",
+    "origen": "Santa Fe, Argentina",
+    "decada": "2010s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "Joel Tortul, pianista de Garupá, folklore de raíz."
+  },
+  {
+    "nombre": "Julián Venegas",
+    "origen": "Santa Fe, Argentina",
+    "decada": "2010s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Julián Venegas, voz, guitarra y percusión de Garupá."
+  },
+  {
+    "nombre": "Homero Chiavarino",
+    "origen": "Santa Fe, Argentina",
+    "decada": "2010s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Homero Chiavarino, acordeón, guitarra y voz de Garupá."
+  },
+  {
+    "nombre": "Arraigo",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2010s",
+    "subestilo": "Folklore fusión (no tradicional)",
+    "sello": "Independiente",
+    "frase": "Arraigo, banda porteña de rock folclórico."
+  },
+  {
+    "nombre": "Juanchi Saint Jean",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Juanchi Saint Jean, cantor bonaerense de Los Errantes."
+  },
+  {
+    "nombre": "Cachín Selis",
+    "origen": "Tucumán, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore fusión (no tradicional)",
+    "sello": "Independiente",
+    "frase": "Cachín Selis, productor tucumano que cruza folklore y electrónica."
+  },
+  {
+    "nombre": "Facundo Sayos",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Facundo Sayos, cantor bonaerense de dúo de raíz folklórica."
+  },
+  {
+    "nombre": "Marcelo Aiello",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Marcelo Aiello, cantor bonaerense de dúo de raíz folklórica."
+  },
+  {
+    "nombre": "Nini Flores",
+    "origen": "Corrientes, Argentina",
+    "decada": "1990s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "Nini Flores, guitarrista correntino de folklore litoral."
+  },
+  {
+    "nombre": "Miguel Zurdo Martínez",
+    "origen": "Entre Ríos, Argentina",
+    "decada": "2010s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "Miguel Zurdo Martínez, guitarrista entrerriano de folklore."
+  },
+  {
+    "nombre": "André Espindola",
+    "origen": "San Juan, Argentina",
+    "decada": "2010s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "André Espindola, guitarrista sanjuanino de folklore."
+  },
+  {
+    "nombre": "Kalama Tropical",
+    "origen": "Santiago del Estero, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore fusión (no tradicional)",
+    "sello": "Independiente",
+    "frase": "Kalama Tropical, grupo santiagueño de folklore fusión tropical."
+  },
+  {
+    "nombre": "Daniel Vedia",
+    "origen": "Jujuy, Argentina",
+    "decada": "2010s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "Daniel Vedia, bandoneonista jujeño de folklore."
+  },
+  {
+    "nombre": "Tomás Lebrero",
+    "origen": "Tucumán, Argentina",
+    "decada": "2010s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "Tomás Lebrero, bandoneonista tucumano de folklore."
+  },
+  {
+    "nombre": "Ramón Segundo Villarreal",
+    "origen": "Santiago del Estero, Argentina",
+    "decada": "1960s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "Ramón Segundo Villarreal, bandoneonista santiagueño de folklore."
+  },
+  {
+    "nombre": "Belén Romano",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2010s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "Belén Romano, bandoneonista bonaerense de folklore."
+  },
+  {
+    "nombre": "Ramiro Boero",
+    "origen": "Mendoza, Argentina",
+    "decada": "2010s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "Ramiro Boero, bandoneonista mendocino de folklore."
+  },
+  {
+    "nombre": "Segundo Bercetche",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "Segundo Bercetche, músico bonaerense de folklore instrumental."
+  },
+  {
+    "nombre": "Pablo Nemirovsky",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2010s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "Pablo Nemirovsky, bandoneonista porteño de folklore."
+  },
+  {
+    "nombre": "Guillermo Di Pietro",
+    "origen": "Córdoba, Argentina",
+    "decada": "2010s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "Guillermo Di Pietro, pianista cordobés de folklore."
+  },
+  {
+    "nombre": "María Victoria Azurmendi",
+    "origen": "Córdoba, Argentina",
+    "decada": "2010s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "María Victoria Azurmendi, pianista cordobesa de folklore."
+  },
+  {
+    "nombre": "Laura Mangalavite",
+    "origen": "Córdoba, Argentina",
+    "decada": "2010s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "Laura Mangalavite, pianista cordobesa de folklore."
+  },
+  {
+    "nombre": "Constanza Gutiérrez",
+    "origen": "Córdoba, Argentina",
+    "decada": "2010s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "Constanza Gutiérrez, violinista cordobesa de folklore."
+  },
+  {
+    "nombre": "Evangelina Arce",
+    "origen": "Córdoba, Argentina",
+    "decada": "2010s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "Evangelina Arce, flautista cordobesa de folklore."
+  },
+  {
+    "nombre": "Horacio Romo",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "1990s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "Horacio Romo, bandoneonista bonaerense de folklore."
+  },
+  {
+    "nombre": "Ricardo Cánepa",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2010s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "Ricardo Cánepa, contrabajista bonaerense de folklore."
+  },
+  {
+    "nombre": "Irene Aragón",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2010s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Irene Aragón, cantante bonaerense de folklore."
+  },
+  {
+    "nombre": "Fernando Bañeza",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2010s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "Fernando Bañeza, pianista bonaerense de folklore."
+  },
+  {
+    "nombre": "Malena Gallardo",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2010s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "Malena Gallardo, percusionista bonaerense de folklore."
+  },
+  {
+    "nombre": "Quillén",
+    "origen": "Santa Fe, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore fusión (no tradicional)",
+    "sello": "Independiente",
+    "frase": "Quillén, grupo santafesino de folklore fusión."
+  },
+  {
+    "nombre": "Don Kalavera",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore fusión (no tradicional)",
+    "sello": "Independiente",
+    "frase": "Don Kalavera, proyecto bonaerense de neocumbia, hip hop y trap con raíz folklórica."
+  },
+  {
+    "nombre": "Michael Giménez",
+    "origen": "Mendoza, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore cuyano",
+    "sello": "Independiente",
+    "frase": "Michael Giménez, cantor mendocino de folklore cuyano."
+  },
+  {
+    "nombre": "Cristian Soloa",
+    "origen": "Mendoza, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore cuyano",
+    "sello": "Independiente",
+    "frase": "Cristian Soloa, cantor mendocino de folklore cuyano."
+  },
+  {
+    "nombre": "Damián Kairuz",
+    "origen": "Mendoza, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore cuyano",
+    "sello": "Independiente",
+    "frase": "Damián Kairuz, cantor mendocino de folklore cuyano."
+  },
+  {
+    "nombre": "Espulgasureños",
+    "origen": "Mendoza, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore cuyano",
+    "sello": "Independiente",
+    "frase": "Espulgasureños, grupo mendocino de folklore cuyano."
+  },
+  {
+    "nombre": "Altipampas",
+    "origen": "Mendoza, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore cuyano",
+    "sello": "Independiente",
+    "frase": "Altipampas, grupo mendocino de folklore cuyano."
+  },
+  {
+    "nombre": "Ricardo Chimeno",
+    "origen": "Mendoza, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore cuyano",
+    "sello": "Independiente",
+    "frase": "Ricardo Chimeno, cantor mendocino de Los Chimeno."
+  },
+  {
+    "nombre": "Pelusa Canteros",
+    "origen": "Corrientes, Argentina",
+    "decada": "1960s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "Pelusa Canteros, acordeonista correntino de chamamé."
+  },
+  {
+    "nombre": "Emiliano López",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2010s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "Emiliano López, acordeonista bonaerense de chamamé."
+  },
+  {
+    "nombre": "César Frette",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2000s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "César Frette, acordeonista bonaerense de chamamé."
+  },
+  {
+    "nombre": "Señales Santiagueñas",
+    "origen": "Santiago del Estero, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Señales Santiagueñas, grupo santiagueño de chacareras, gatos y zambas."
+  },
+  {
+    "nombre": "Ricardo Carrizo",
+    "origen": "Santiago del Estero, Argentina",
+    "decada": "2010s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Ricardo Carrizo, guitarrista santiagueño de folklore."
+  },
+  {
+    "nombre": "Chirettes",
+    "origen": "Salta, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Chirettes, grupo salteño de folklore."
+  },
+  {
+    "nombre": "Caterine Vernhe",
+    "origen": "Misiones, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Caterine Vernhe, cantora misionera de folklore."
+  },
+  {
+    "nombre": "Los Menchos del Chamamé",
+    "origen": "Misiones, Argentina",
+    "decada": "2000s",
+    "subestilo": "Chamamé",
+    "sello": "Independiente",
+    "frase": "Los Menchos del Chamamé, grupo misionero de chamamé."
+  },
+  {
+    "nombre": "Lira Verá",
+    "origen": "Misiones, Argentina",
+    "decada": "2010s",
+    "subestilo": "Chamamé",
+    "sello": "Independiente",
+    "frase": "Lira Verá, grupo misionero de chamamé."
+  },
+  {
+    "nombre": "Los Reales del Litoral",
+    "origen": "Corrientes, Argentina",
+    "decada": "2010s",
+    "subestilo": "Chamamé",
+    "sello": "Independiente",
+    "frase": "Los Reales del Litoral, grupo correntino de chamamé."
+  },
+  {
+    "nombre": "Los Nuevos Chaqueñísimos Cardozo",
+    "origen": "Corrientes, Argentina",
+    "decada": "2020s",
+    "subestilo": "Chamamé",
+    "sello": "Independiente",
+    "frase": "Los Nuevos Chaqueñísimos Cardozo, grupo correntino de chamamé."
+  },
+  {
+    "nombre": "Simón Morales",
+    "origen": "Corrientes, Argentina",
+    "decada": "2020s",
+    "subestilo": "Chamamé",
+    "sello": "Independiente",
+    "frase": "Simón Morales, cantor correntino de chamamé."
+  },
+  {
+    "nombre": "Agustín Molina",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "Agustín Molina, solista instrumental platense, ganador del Pre Cosquín."
+  },
+  {
+    "nombre": "Dibene - Vazquez",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "Dibene - Vazquez, conjunto instrumental platense, ganador del Pre Cosquín."
+  },
+  {
+    "nombre": "Aira Sur",
+    "origen": "Santa Cruz, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore vocal",
+    "sello": "Independiente",
+    "frase": "Aira Sur, conjunto vocal santacruceño, ganador del Pre Cosquín."
+  },
+  {
+    "nombre": "Juane Bracalenti",
+    "origen": "Santa Cruz, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Juane Bracalenti, cantautor santacruceño, canción inédita del Pre Cosquín."
+  },
+  {
+    "nombre": "Laura Bondar",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Laura Bondar, solista vocal marplatense, ganadora del Pre Cosquín."
+  },
+  {
+    "nombre": "Franco Coria",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Franco Coria, solista vocal marplatense, ganador del Pre Cosquín."
+  },
+  {
+    "nombre": "Runas del Sol",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore vocal",
+    "sello": "Independiente",
+    "frase": "Runas del Sol, conjunto vocal marplatense, ganador del Pre Cosquín."
+  },
+  {
+    "nombre": "Silvia Castro",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "Silvia Castro, solista instrumental marplatense, ganadora del Pre Cosquín."
+  },
+  {
+    "nombre": "Los Vasconcelo",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "Los Vasconcelo, conjunto instrumental marplatense, ganador del Pre Cosquín."
+  },
+  {
+    "nombre": "The Silly Bees",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2010s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "The Silly Bees, cuarteto de cámara porteño de folklore instrumental."
+  },
+  {
+    "nombre": "Trama",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore fusión (no tradicional)",
+    "sello": "Independiente",
+    "frase": "Trama, trío porteño que cruza folklore, tango y jazz."
+  },
+  {
+    "nombre": "Fernando Rossini",
+    "origen": "Tucumán, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore fusión (no tradicional)",
+    "sello": "Independiente",
+    "frase": "Fernando Rossini, cantor tucumano de Trama."
+  },
+  {
+    "nombre": "Simón Marziali",
+    "origen": "Mendoza, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore fusión (no tradicional)",
+    "sello": "Independiente",
+    "frase": "Simón Marziali, guitarrista mendocino de Trama."
+  },
+  {
+    "nombre": "Daniel Chappet",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore fusión (no tradicional)",
+    "sello": "Independiente",
+    "frase": "Daniel Chappet, armoniquista bonaerense de Trama."
+  },
+  {
+    "nombre": "Grupo Quimey",
+    "origen": "Santa Fe, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Grupo Quimey, grupo santafesino de folklore."
+  },
+  {
+    "nombre": "Pucho Rey",
+    "origen": "Córdoba, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "Pucho Rey, guitarrista cordobés de folklore instrumental."
+  },
+  {
+    "nombre": "Jorge Pinchevsky",
+    "origen": "Santa Fe, Argentina",
+    "decada": "1960s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "Jorge Pinchevsky, violinista rosarino de folklore, tango y rock."
+  },
+  {
+    "nombre": "Lele Lovato",
+    "origen": "Santa Fe, Argentina",
+    "decada": "1980s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "Lele Lovato, violinista santafesino de folklore."
+  },
+  {
+    "nombre": "Juan Carlos Carabajal",
+    "origen": "Santiago del Estero, Argentina",
+    "decada": "1970s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "Juan Carlos Carabajal, violinista santiagueño de folklore."
+  },
+  {
+    "nombre": "Viñales",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2010s",
+    "subestilo": "Folklore fusión (no tradicional)",
+    "sello": "Independiente",
+    "frase": "Viñales, grupo bonaerense de chacarera electrónica."
+  },
+  {
+    "nombre": "Las Electroacústicas",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2010s",
+    "subestilo": "Folklore fusión (no tradicional)",
+    "sello": "Independiente",
+    "frase": "Las Electroacústicas, grupo bonaerense de chacarera electrónica."
+  },
+  {
+    "nombre": "Tantor",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2010s",
+    "subestilo": "Folklore fusión (no tradicional)",
+    "sello": "Independiente",
+    "frase": "Tantor, grupo bonaerense de chacarera electrónica."
+  },
+  {
+    "nombre": "Charaba",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2010s",
+    "subestilo": "Folklore fusión (no tradicional)",
+    "sello": "Independiente",
+    "frase": "Charaba, grupo bonaerense de electrónica y folklore argentino."
+  },
+  {
+    "nombre": "Rodi Zarza",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2010s",
+    "subestilo": "Folklore fusión (no tradicional)",
+    "sello": "Independiente",
+    "frase": "Rodi Zarza, baterista y percusionista bonaerense de Charaba."
+  },
+  {
+    "nombre": "Fede Gaumet",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2010s",
+    "subestilo": "Folklore fusión (no tradicional)",
+    "sello": "Independiente",
+    "frase": "Fede Gaumet, músico bonaerense de electrónica y folklore de Charaba."
+  },
+  {
+    "nombre": "Laureano Cantarutti",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2010s",
+    "subestilo": "Folklore fusión (no tradicional)",
+    "sello": "Independiente",
+    "frase": "Laureano Cantarutti, guitarrista bonaerense de Charaba."
+  },
+  {
+    "nombre": "Nde Ramírez",
+    "origen": "Formosa, Argentina",
+    "decada": "2000s",
+    "subestilo": "Folklore fusión (no tradicional)",
+    "sello": "Independiente",
+    "frase": "Nde Ramírez, proyecto formoseño de psicofolk, chamamé y folklore."
+  },
+  {
+    "nombre": "Dana Quiroga",
+    "origen": "Tucumán, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore fusión (no tradicional)",
+    "sello": "Independiente",
+    "frase": "Dana Quiroga, cantante tucumana de Efecto Amapola."
+  },
+  {
+    "nombre": "Javier Delpuerto",
+    "origen": "Tucumán, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore fusión (no tradicional)",
+    "sello": "Independiente",
+    "frase": "Javier Delpuerto, guitarrista tucumano de Efecto Amapola."
+  },
+  {
+    "nombre": "Daniel Cejas",
+    "origen": "Tucumán, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore fusión (no tradicional)",
+    "sello": "Independiente",
+    "frase": "Daniel Cejas, sintetista tucumano de Efecto Amapola."
+  },
+  {
+    "nombre": "Flavia Pila Armella",
+    "origen": "Tucumán, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore fusión (no tradicional)",
+    "sello": "Independiente",
+    "frase": "Flavia Pila Armella, sonidista tucumana de Efecto Amapola."
+  },
+  {
+    "nombre": "La Forestal",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "La Forestal, grupo tandilense de folklore."
+  },
+  {
+    "nombre": "Sixto",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Sixto, grupo tandilense de folklore."
+  },
+  {
+    "nombre": "Valentina Palacio",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Valentina Palacio, cantora tandilense de folklore."
+  },
+  {
+    "nombre": "Hugo Cuervo Pajón",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "Hugo Cuervo Pajón, bandoneonista tandilense de folklore."
+  },
+  {
+    "nombre": "Hugo Fernández",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Hugo Fernández, cantor tandilense de folklore."
+  },
+  {
+    "nombre": "La Trifulca",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "La Trifulca, grupo tandilense de folklore."
+  },
+  {
+    "nombre": "La Trunca",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "La Trunca, grupo tandilense de folklore."
+  },
+  {
+    "nombre": "El Viaje",
+    "origen": "Río Negro, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "El Viaje, grupo rionegrino de folklore."
+  },
+  {
+    "nombre": "Franco Lescar",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Franco Lescar, cantor bonaerense de folklore."
+  },
+  {
+    "nombre": "Pancho Spaccarotella",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Pancho Spaccarotella, cantor bonaerense de folklore."
+  },
+  {
+    "nombre": "Leo Bruno",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Leo Bruno, cantor bonaerense de folklore."
+  },
+  {
+    "nombre": "Grupo Esencia",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Grupo Esencia, grupo bonaerense de folklore."
+  },
+  {
+    "nombre": "Dolores Acosta",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Dolores Acosta, cantora bonaerense de folklore."
+  },
+  {
+    "nombre": "Porfiados",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Porfiados, grupo bonaerense de folklore."
+  },
+  {
+    "nombre": "Mercedes Porta",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Mercedes Porta, cantora bonaerense de folklore."
+  },
+  {
+    "nombre": "Ariel Riva",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Ariel Riva, cantor bonaerense de folklore."
+  },
+  {
+    "nombre": "Huaitumá",
+    "origen": "La Rioja, Argentina",
+    "decada": "2010s",
+    "subestilo": "Folklore, Chaya",
+    "sello": "Independiente",
+    "frase": "Huaitumá, grupo chileciteño de chaya y folklore riojano."
+  },
+  {
+    "nombre": "Makeloque",
+    "origen": "La Rioja, Argentina",
+    "decada": "2010s",
+    "subestilo": "Folklore, Chaya",
+    "sello": "Independiente",
+    "frase": "Makeloque, grupo chileciteño de chaya y folklore riojano."
+  },
+  {
+    "nombre": "Chichi Acosta",
+    "origen": "La Rioja, Argentina",
+    "decada": "2010s",
+    "subestilo": "Folklore, Chaya",
+    "sello": "Independiente",
+    "frase": "Chichi Acosta, cantor riojano de chaya."
+  },
+  {
+    "nombre": "Flor de Cardon",
+    "origen": "La Rioja, Argentina",
+    "decada": "2010s",
+    "subestilo": "Folklore, Chaya",
+    "sello": "Independiente",
+    "frase": "Flor de Cardon, grupo riojano de chaya."
+  },
+  {
+    "nombre": "Miguel Dorado",
+    "origen": "La Rioja, Argentina",
+    "decada": "2010s",
+    "subestilo": "Folklore, Chaya",
+    "sello": "Independiente",
+    "frase": "Miguel Dorado, cantor riojano de chaya."
+  },
+  {
+    "nombre": "Tino Salguero",
+    "origen": "La Rioja, Argentina",
+    "decada": "1970s",
+    "subestilo": "Folklore, Chaya",
+    "sello": "Independiente",
+    "frase": "Tino Salguero, poeta y cantor riojano de chaya."
+  },
+  {
+    "nombre": "José Aguilar",
+    "origen": "La Rioja, Argentina",
+    "decada": "2010s",
+    "subestilo": "Folklore, Chaya",
+    "sello": "Independiente",
+    "frase": "José Aguilar, guitarrista y voz riojano de Los Del Momento Folk de Chepes."
+  },
+  {
+    "nombre": "Marcelo Espeche",
+    "origen": "La Rioja, Argentina",
+    "decada": "2010s",
+    "subestilo": "Folklore, Chaya",
+    "sello": "Independiente",
+    "frase": "Marcelo Espeche, acordeonista riojano de Los Del Momento Folk de Chepes."
+  },
+  {
+    "nombre": "Pio Gramajo",
+    "origen": "La Rioja, Argentina",
+    "decada": "2010s",
+    "subestilo": "Folklore, Chaya",
+    "sello": "Independiente",
+    "frase": "Pio Gramajo, percusionista riojano de Los Del Momento Folk de Chepes."
+  },
+  {
+    "nombre": "Gabriel Soria",
+    "origen": "La Rioja, Argentina",
+    "decada": "2010s",
+    "subestilo": "Folklore, Chaya",
+    "sello": "Independiente",
+    "frase": "Gabriel Soria, bajista riojano de Los Del Momento Folk de Chepes."
+  },
+  {
+    "nombre": "Los Korus",
+    "origen": "Salta, Argentina",
+    "decada": "1990s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "Los Korus, grupo salteño de folklore instrumental andino."
+  },
+  {
+    "nombre": "Gustavo Patiño",
+    "origen": "Jujuy, Argentina",
+    "decada": "2010s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Gustavo Patiño, cantor jujeño de folklore."
+  },
+  {
+    "nombre": "Ricardo Cavalli",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "1990s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "Ricardo Cavalli, saxofonista bonaerense de folklore y jazz."
+  },
+  {
+    "nombre": "Gustavo Bulgach",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "1990s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "Gustavo Bulgach, clarinetista y saxofonista bonaerense de folklore."
+  },
+  {
+    "nombre": "Marcos Murphy",
+    "origen": "Córdoba, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore Tradicional",
+    "sello": "Independiente",
+    "frase": "Marcos Murphy, cantor cordobés de folklore."
+  },
+  {
+    "nombre": "Cuartoelemento",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2010s",
+    "subestilo": "Folklore fusión (no tradicional)",
+    "sello": "Independiente",
+    "frase": "Cuartoelemento, cuarteto porteño de folklore y jazz."
+  },
+  {
+    "nombre": "Rubén Mono Izarrualde",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2010s",
+    "subestilo": "Folklore fusión (no tradicional)",
+    "sello": "Independiente",
+    "frase": "Rubén Mono Izarrualde, músico porteño de Cuartoelemento."
+  },
+  {
+    "nombre": "Néstor Gómez",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2010s",
+    "subestilo": "Folklore fusión (no tradicional)",
+    "sello": "Independiente",
+    "frase": "Néstor Gómez, músico porteño de Cuartoelemento."
+  },
+  {
+    "nombre": "Matías González",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2010s",
+    "subestilo": "Folklore fusión (no tradicional)",
+    "sello": "Independiente",
+    "frase": "Matías González, músico porteño de Cuartoelemento."
+  },
+  {
+    "nombre": "Horacio López",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2010s",
+    "subestilo": "Folklore fusión (no tradicional)",
+    "sello": "Independiente",
+    "frase": "Horacio López, músico porteño de Cuartoelemento."
+  },
+  {
+    "nombre": "Laberintos Lejanos",
+    "origen": "Córdoba, Argentina",
+    "decada": "2010s",
+    "subestilo": "Folklore fusión (no tradicional)",
+    "sello": "Independiente",
+    "frase": "Laberintos Lejanos, proyecto cordobés de folklore instrumental y jazz."
+  },
+  {
+    "nombre": "El Cuatriyo",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore fusión (no tradicional)",
+    "sello": "Independiente",
+    "frase": "El Cuatriyo, grupo porteño de jazz y folklore."
+  },
+  {
+    "nombre": "Fernando Lerman",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore fusión (no tradicional)",
+    "sello": "Independiente",
+    "frase": "Fernando Lerman, músico porteño de El Cuatriyo."
+  },
+  {
+    "nombre": "Máximo Rodríguez",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore fusión (no tradicional)",
+    "sello": "Independiente",
+    "frase": "Máximo Rodríguez, músico porteño de El Cuatriyo."
+  },
+  {
+    "nombre": "Leandro Savelón",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore fusión (no tradicional)",
+    "sello": "Independiente",
+    "frase": "Leandro Savelón, músico porteño de El Cuatriyo."
+  },
+  {
+    "nombre": "Lunfardo Trío",
+    "origen": "Salta, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore fusión (no tradicional)",
+    "sello": "Independiente",
+    "frase": "Lunfardo Trío, trío salteño de folklore y jazz."
+  },
+  {
+    "nombre": "Emiliano del Alba",
+    "origen": "Salta, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore fusión (no tradicional)",
+    "sello": "Independiente",
+    "frase": "Emiliano del Alba, bandoneonista salteño de Lunfardo Trío."
+  },
+  {
+    "nombre": "Ariel Salas",
+    "origen": "Salta, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore fusión (no tradicional)",
+    "sello": "Independiente",
+    "frase": "Ariel Salas, guitarrista salteño de Lunfardo Trío."
+  },
+  {
+    "nombre": "Rodrigo Rizzitano",
+    "origen": "Salta, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore fusión (no tradicional)",
+    "sello": "Independiente",
+    "frase": "Rodrigo Rizzitano, contrabajista salteño de Lunfardo Trío."
+  },
+  {
+    "nombre": "Guanako Trío",
+    "origen": "Salta, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore fusión (no tradicional)",
+    "sello": "Independiente",
+    "frase": "Guanako Trío, trío salteño de folklore y jazz."
+  },
+  {
+    "nombre": "Scartunas",
+    "origen": "Salta, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore fusión (no tradicional)",
+    "sello": "Independiente",
+    "frase": "Scartunas, cuarteto salteño de folklore y jazz."
+  },
+  {
+    "nombre": "Omar Bustamante",
+    "origen": "Salta, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore fusión (no tradicional)",
+    "sello": "Independiente",
+    "frase": "Omar Bustamante, saxofonista salteño de Scartunas."
+  },
+  {
+    "nombre": "Abel Flores",
+    "origen": "Salta, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore fusión (no tradicional)",
+    "sello": "Independiente",
+    "frase": "Abel Flores, baterista salteño de Scartunas."
+  },
+  {
+    "nombre": "Joaquín Estrella",
+    "origen": "Salta, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore fusión (no tradicional)",
+    "sello": "Independiente",
+    "frase": "Joaquín Estrella, bajista salteño de Scartunas."
+  },
+  {
+    "nombre": "Chungo Roy",
+    "origen": "Misiones, Argentina",
+    "decada": "2010s",
+    "subestilo": "Folklore fusión (no tradicional)",
+    "sello": "Independiente",
+    "frase": "Chungo Roy, organista misionero de folklore y jazz."
+  },
+  {
+    "nombre": "Frodo Peralta",
+    "origen": "Misiones, Argentina",
+    "decada": "2010s",
+    "subestilo": "Folklore fusión (no tradicional)",
+    "sello": "Independiente",
+    "frase": "Frodo Peralta, guitarrista misionero de folklore y jazz."
+  },
+  {
+    "nombre": "Cacho Bernal",
+    "origen": "Misiones, Argentina",
+    "decada": "2010s",
+    "subestilo": "Folklore fusión (no tradicional)",
+    "sello": "Independiente",
+    "frase": "Cacho Bernal, baterista misionero de folklore y jazz."
+  },
+  {
+    "nombre": "Peralta - Roy - Bernal Trío",
+    "origen": "Misiones, Argentina",
+    "decada": "2010s",
+    "subestilo": "Folklore fusión (no tradicional)",
+    "sello": "Independiente",
+    "frase": "Peralta - Roy - Bernal Trío, trío misionero de polcas, gualambaos y chamamés con jazz."
+  },
+  {
+    "nombre": "Rafael Ibarrula",
+    "origen": "La Rioja, Argentina",
+    "decada": "2010s",
+    "subestilo": "Folklore, Chaya",
+    "sello": "Independiente",
+    "frase": "Rafael Ibarrula, compositor riojano del Himno a La Rioja."
+  },
+  {
+    "nombre": "Jacinto Salazar",
+    "origen": "La Rioja, Argentina",
+    "decada": "2010s",
+    "subestilo": "Folklore, Chaya",
+    "sello": "Independiente",
+    "frase": "Jacinto Salazar, intérprete riojano de Cantando a La Rioja."
+  },
+  {
+    "nombre": "Nerea Nogueira",
+    "origen": "La Rioja, Argentina",
+    "decada": "2010s",
+    "subestilo": "Folklore, Chaya",
+    "sello": "Independiente",
+    "frase": "Nerea Nogueira, intérprete riojana de Cantando a La Rioja."
+  },
+  {
+    "nombre": "Roberto Ternán",
+    "origen": "La Rioja, Argentina",
+    "decada": "2010s",
+    "subestilo": "Folklore, Chaya",
+    "sello": "Independiente",
+    "frase": "Roberto Ternán, compositor riojano de chaya."
+  },
+  {
+    "nombre": "Enzo Mercado Cabrera",
+    "origen": "La Rioja, Argentina",
+    "decada": "2010s",
+    "subestilo": "Folklore, Chaya",
+    "sello": "Independiente",
+    "frase": "Enzo Mercado Cabrera, compositor riojano de chaya."
+  },
+  {
+    "nombre": "Roberto Carlos Herrera",
+    "origen": "La Rioja, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore, Chaya",
+    "sello": "Independiente",
+    "frase": "Roberto Carlos Herrera, voz riojana de chaya."
+  },
+  {
+    "nombre": "Albano Banega",
+    "origen": "La Rioja, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore, Chaya",
+    "sello": "Independiente",
+    "frase": "Albano Banega, guitarrista riojano de chaya."
+  },
+  {
+    "nombre": "Rodrigo Gaetán",
+    "origen": "La Rioja, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore, Chaya",
+    "sello": "Independiente",
+    "frase": "Rodrigo Gaetán, bandoneonista y guitarrista riojano de chaya."
+  },
+  {
+    "nombre": "Cristian Oviedo",
+    "origen": "La Rioja, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore, Chaya",
+    "sello": "Independiente",
+    "frase": "Cristian Oviedo, bajista riojano de chaya."
+  },
+  {
+    "nombre": "Cesar Medina Matiello",
+    "origen": "La Rioja, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore, Chaya",
+    "sello": "Independiente",
+    "frase": "Cesar Medina Matiello, percusionista riojano de chaya."
+  },
+  {
+    "nombre": "Los Tordos",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore fusión (no tradicional)",
+    "sello": "Independiente",
+    "frase": "Los Tordos, grupo bonaerense de folklore joven y festivo."
+  },
+  {
+    "nombre": "Sotreta",
+    "origen": "Buenos Aires, Argentina",
+    "decada": "2020s",
+    "subestilo": "Folklore fusión (no tradicional)",
+    "sello": "Independiente",
+    "frase": "Sotreta, grupo bonaerense que combina folklore y cumbia."
+  },
+  {
+    "nombre": "Emilio Farías",
+    "origen": "Córdoba, Argentina",
+    "decada": "2000s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "Emilio Farías, bombista cordobés de folklore."
+  },
+  {
+    "nombre": "Martín Bruhn",
+    "origen": "Córdoba, Argentina",
+    "decada": "2010s",
+    "subestilo": "Folklore Instrumental",
+    "sello": "Independiente",
+    "frase": "Martín Bruhn, percusionista cordobés de folklore."
   }
 ];
 
